@@ -72,6 +72,17 @@ General
 - hyprpicker
 - wl-clipboard (so that `hyprpicker -a` can copy to the clipboard)
 
+Logisim:
+- Download latest `logisim-evolution-<version>-all.jar` from https://github.com/logisim-evolution/logisim-evolution/releases/
+- `sudo pacman -S jre21-openjdk`
+- `sudo pacman -S xorg-xwayland`
+- Restart
+- If you get a white screen, run the jar with:
+```bash
+env _JAVA_AWT_WM_NONREPARENTING=1 java -jar logisim-evolution-<version>-all.jar
+```
+> This is from the instructions found on https://github.com/logisim-evolution/logisim-evolution - check this if the command above doesn't work.
+
 Bluetooth:
 https://wiki.archlinux.org/title/Bluetooth
 - bluez
