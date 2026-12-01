@@ -79,7 +79,7 @@ Logisim:
 - Restart
 - If you get a white screen, run the jar with:
 ```bash
-env _JAVA_AWT_WM_NONREPARENTING=1 java -jar logisim-evolution-<version>-all.jar
+env _JAVA_AWT_WM_NONREPARENTING=1 java -jar logisim-evolution-<version>-all.jar & disown
 ```
 > This is from the instructions found on https://github.com/logisim-evolution/logisim-evolution - check this if the command above doesn't work.
 
