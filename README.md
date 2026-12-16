@@ -28,6 +28,8 @@ wlp3s0: connected to VM2003653
 
 # My Packages
 General
+- adb (via `pacman -S android-tools`)
+- uv
 - zoxide
 - fzf
 - btop
