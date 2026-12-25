@@ -12,8 +12,9 @@ local vaults = {
 }
 
 local enabled = true
-local debounce_ms = 400
+local debounce_ms = 100
 local update_id = 0
+local last_uri = nil
 
 -- Encode paths for use in a URI.
 local function encode(str)
@@ -47,6 +48,12 @@ local function sync_cursor()
 				encode(relative_path),
 				line
 			)
+
+			if uri == last_uri then
+				return
+			end
+
+			last_uri = uri
 
 			vim.fn.jobstart({ "xdg-open", uri }, {
 				detach = true,
