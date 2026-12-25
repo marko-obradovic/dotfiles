@@ -1,7 +1,15 @@
 local M = {}
 
-local vault = vim.fn.expand("~/Documents/math")
-local vault_name = "math"
+local vaults = {
+	{
+		name = "math",
+		path = vim.fn.expand("~/Documents/math"),
+	},
+	{
+		name = "lab",
+		path = vim.fn.expand("~/Documents/lab"),
+	},
+}
 
 local enabled = true
 local debounce_ms = 400
@@ -26,25 +34,27 @@ local function sync_cursor()
 		return
 	end
 
-	local relative_path = vim.fs.relpath(vault, file)
+	-- Find which vault the current file belongs to.
+	for _, vault in ipairs(vaults) do
+		local relative_path = vim.fs.relpath(vault.path, file)
 
-	-- Ignore files outside the vault.
-	if not relative_path then
-		return
+		if relative_path then
+			local line = vim.api.nvim_win_get_cursor(0)[1]
+
+			local uri = string.format(
+				"obsidian://adv-uri?vault=%s&filepath=%s&line=%d",
+				encode(vault.name),
+				encode(relative_path),
+				line
+			)
+
+			vim.fn.jobstart({ "xdg-open", uri }, {
+				detach = true,
+			})
+
+			return
+		end
 	end
-
-	local line = vim.api.nvim_win_get_cursor(0)[1]
-
-	local uri = string.format(
-		"obsidian://adv-uri?vault=%s&filepath=%s&line=%d",
-		encode(vault_name),
-		encode(relative_path),
-		line
-	)
-
-	vim.fn.jobstart({ "xdg-open", uri }, {
-		detach = true,
-	})
 end
 
 local function schedule_sync()
