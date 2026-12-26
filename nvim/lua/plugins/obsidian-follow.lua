@@ -9,6 +9,10 @@ local vaults = {
 		name = "lab",
 		path = vim.fn.expand("~/Documents/lab"),
 	},
+	{
+		name = "software-dev-notes",
+		path = vim.fn.expand("~/Documents/software-dev-notes"),
+	},
 }
 
 local enabled = true
